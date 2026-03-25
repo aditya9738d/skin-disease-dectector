@@ -157,21 +157,29 @@
         <br>
         <center><button type="submit" id="submit-button" class="btn">Submit</button></center>
     </form> -->
-    <form action="{{url_for('home_page')}}" method="POST", enctype="multipart/form-data">
-    <input type="file" id="real-file" name="file" hidden="hidden" />
+    <form action="{{url_for('home_page')}}" method="POST" enctype="multipart/form-data">
+    <input type="file" id="real-file" name="file" accept="image/*" required hidden="hidden" />
     <!-- <input type="file"  id="customFile" name="file" hidden="hidden"/> -->
-   <center><button type="button" id="custom-button" for="real-file">Choose A File</button></center> 
+   <center><button type="button" id="custom-button" for="real-file">Choose A File</button></center>
+   <center><span id="custom-text">No file chosen, yet.</span></center>
    <br>
     <center><button type="submit" id="submit-button">Submit</button></center>
     </form>
     <br>
     <br>
-    {% if res %}
-        <div>
-        <center><h4 style="color: #926AD4; font-size: 2vw;">Your Result is here: </h4></center>
-        <center><h4 style="color: #926AD4; font-size: 2vw;">{{res}}</h4></center>
+    <div id="result-area" style="margin-top: 1rem;">
+    {% if error %}
+        <div id="result-message" style="background: #fff3f3; border: 1px solid #d64545; border-radius: 12px; padding: 1rem;">
+        <center><h4 style="color: #d64545; font-size: 2vw; margin: 0;">{{error}}</h4></center>
         </div>
     {% endif %}
+    {% if res %}
+        <div id="result-message" style="background: #f5efff; border: 1px solid #926AD4; border-radius: 12px; padding: 1rem;">
+        <center><h4 style="color: #926AD4; font-size: 2vw; margin: 0;">Your Result is here:</h4></center>
+        <center><h4 style="color: #926AD4; font-size: 2vw; margin: 0.5rem 0 0;">{{res}}</h4></center>
+        </div>
+    {% endif %}
+    </div>
 
 
 </section>
@@ -317,5 +325,11 @@
 
 <!-- js file link  -->
 <script src="/static/js/main.js"></script>
+<script>
+    const resultMessage = document.getElementById('result-message');
+    if (resultMessage) {
+        resultMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
 </body>
 </html>

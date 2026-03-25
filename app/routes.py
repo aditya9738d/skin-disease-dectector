@@ -23,6 +23,7 @@ def get_transforms():
 @app.route('/', methods=['GET', 'POST'])
 def home_page():
     res = None
+    error = None
     if request.method == 'POST':
         classes = ['acanthosis-nigricans',
                 'acne',
@@ -33,15 +34,18 @@ def home_page():
                 'oily',
                 'vitiligo',
                 'warts']
-        f = request.files['file']
-        filename = secure_filename(f.filename)
-        path = os.path.join(app.config['UPLOAD_PATH'], filename)
-        f.save(path)
-        model = torch.load('./skin-model-pokemon.pt', map_location=torch.device('cpu'))
-        device = torch.device('cpu')
-        model.to(device);
-        img = Image.open(path).convert("RGB")
-        tr = get_transforms()
-        res = predict(model, img, tr, classes)
+        f = request.files.get('file')
+        if f is None or f.filename == '':
+            error = 'Please choose an image before submitting.'
+        else:
+            filename = secure_filename(f.filename)
+            path = os.path.join(app.config['UPLOAD_PATH'], filename)
+            f.save(path)
+            model = torch.load('./skin-model-pokemon.pt', map_location=torch.device('cpu'))
+            device = torch.device('cpu')
+            model.to(device);
+            img = Image.open(path).convert("RGB")
+            tr = get_transforms()
+            res = predict(model, img, tr, classes)
 
-    return render_template("index.html", res=res)
+    return render_template("index.html", res=res, error=error)
