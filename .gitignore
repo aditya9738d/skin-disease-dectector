@@ -12,6 +12,7 @@ env/
 ENV/
 skin-class-env/
 skin-class-envcreate/
+the/
 
 # Flask / app runtime files
 app/static/uploads/
